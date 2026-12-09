@@ -15,7 +15,9 @@ from partition_copy.windows import WindowsBackend, powershell, ps_value
 class StorageFlowTests(unittest.TestCase):
     def test_smart_flow_generates_script_and_copies_to_created_volume(self):
         with tempfile.TemporaryDirectory() as folder:
-            src, dst = Path(folder) / "source", Path(folder) / "destination"
+            # GitHub Windows의 RUNNER~1 같은 8.3 임시 경로를 실제 경로로 통일한다.
+            base = Path(folder).resolve()
+            src, dst = base / "source", base / "destination"
             src.mkdir()
             dst.mkdir()
             (src / "한글.txt").write_text("내용\n", encoding="utf-8")
